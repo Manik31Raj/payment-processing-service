@@ -1,4 +1,4 @@
-package com.hulkhiretech.payments.pojo;
+package com.hulkhiretech.payments.pojo.request;
 
 
 import lombok.Data;
