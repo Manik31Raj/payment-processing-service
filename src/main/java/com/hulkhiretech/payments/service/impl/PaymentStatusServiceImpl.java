@@ -1,5 +1,6 @@
 package com.hulkhiretech.payments.service.impl;
 
+import com.hulkhiretech.payments.constant.enums.TransactionStatusEnum;
 import com.hulkhiretech.payments.dto.TransactionDTO;
 import com.hulkhiretech.payments.service.factory.PaymentStatusFactory;
 import com.hulkhiretech.payments.service.interfaces.PaymentStatusService;
@@ -19,11 +20,13 @@ public class PaymentStatusServiceImpl implements PaymentStatusService {
     public TransactionDTO processStatus(TransactionDTO txnDTO) {
         log.info("Processing status for txnStatusId: {}", txnDTO);
 
-        TxnStatusProcessor statusProcessor= statusFactory.getStatusProcessor(txnDTO.getTxnStatusId());
+        TransactionStatusEnum statusEnum= TransactionStatusEnum.fromName(txnDTO.getTxnStatus());
+
+        TxnStatusProcessor statusProcessor= statusFactory.getStatusProcessor(statusEnum);
         log.info("Retrieved StatusProcessor: {}", statusProcessor);
 
         if(statusProcessor == null) {
-            throw new IllegalArgumentException("Invalid txnStatusId: " + txnDTO.getTxnStatusId());
+            throw new IllegalArgumentException("Invalid txnStatusId: " + txnDTO.getTxnStatus());
         }
 
         TransactionDTO response=statusProcessor.processStatus(txnDTO);

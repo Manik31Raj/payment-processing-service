@@ -1,5 +1,6 @@
 package com.hulkhiretech.payments.service.impl;
 
+import com.hulkhiretech.payments.constant.enums.TransactionStatusEnum;
 import com.hulkhiretech.payments.dto.TransactionDTO;
 import com.hulkhiretech.payments.pojo.request.CreateTxnRequest;
 import com.hulkhiretech.payments.pojo.request.InitiateTxnRequest;
@@ -29,10 +30,10 @@ public class PaymentServiceImpl implements PaymentService {
         TransactionDTO txnDTO = modelMapper.map(createTxnRequest, TransactionDTO.class);
         log.info("Mapped TransactionDTO: {}", txnDTO);
 
-        int txnStatusId = 1; // status ID for "Created"
+        String txnStatus = TransactionStatusEnum.CREATED.name(); // status ID for "Created"
         String txnReference = generateUniqueTxnRef();  //UUID
 
-        txnDTO.setTxnStatusId(txnStatusId);
+        txnDTO.setTxnStatus(txnStatus);
         txnDTO.setTxnReference(txnReference);
         log.info("Final TransactionDTO to be saved : {}", txnDTO);
 
@@ -40,7 +41,7 @@ public class PaymentServiceImpl implements PaymentService {
         log.info("Response from PaymentStatusService: {}", response);
 
         CreateTxnResponse createTxnResponse = new CreateTxnResponse();
-        createTxnResponse.setTxnStatusId(response.getTxnStatusId());
+        createTxnResponse.setTxnStatus(response.getTxnStatus());
         createTxnResponse.setTxnReference(response.getTxnReference());
 
         log.info("CreateTxnResponse: {}", createTxnResponse);
@@ -56,10 +57,10 @@ public class PaymentServiceImpl implements PaymentService {
     public TransactionDTO initiateTxn(String id, InitiateTxnRequest initiateTxnRequest) {
         log.info("Initiating payment for id: {} ", id);
 
-        int txnStatusId = 2; // status ID for "Initiated"
+        String txnStatus = TransactionStatusEnum.INITIATED.name(); // status ID for "Initiated"
 
         TransactionDTO txnDTO = new TransactionDTO();
-        txnDTO.setTxnStatusId(txnStatusId);
+        txnDTO.setTxnStatus(txnStatus);
 
         TransactionDTO response = paymentStatusService.processStatus(txnDTO);
         log.info("Response from PaymentStatusService: {}", response);

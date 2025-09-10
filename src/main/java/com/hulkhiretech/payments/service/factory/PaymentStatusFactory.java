@@ -1,5 +1,6 @@
 package com.hulkhiretech.payments.service.factory;
 
+import com.hulkhiretech.payments.constant.enums.TransactionStatusEnum;
 import com.hulkhiretech.payments.service.impl.processor.CreatedStatusProcessor;
 import com.hulkhiretech.payments.service.impl.processor.InitiatedStatusProcessor;
 import com.hulkhiretech.payments.service.impl.processor.PendingStatusProcessor;
@@ -17,17 +18,17 @@ public class PaymentStatusFactory {
 
     private final ApplicationContext context;
 
-    public TxnStatusProcessor getStatusProcessor(int txnStatusId) {
-        log.info("Fetching Status Processor for txnStatusId: {}", txnStatusId);
+    public TxnStatusProcessor getStatusProcessor(TransactionStatusEnum statusEnum) {
+        log.info("Fetching Status Processor for txnStatusId: {}", statusEnum);
 
-        switch (txnStatusId) {
-            case 1:
+        switch (statusEnum) {
+            case CREATED:
                 log.info("Returning CreatedStatusProcessor");
                 return context.getBean(CreatedStatusProcessor.class);
-            case 2:
+            case INITIATED:
                 log.info("Returning InitiatedStatusProcessor");
                 return context.getBean(InitiatedStatusProcessor.class);
-            case 3:
+            case PENDING:
                 log.info("Returning PendingStatusProcessor");
                 return context.getBean(PendingStatusProcessor.class);
             default:

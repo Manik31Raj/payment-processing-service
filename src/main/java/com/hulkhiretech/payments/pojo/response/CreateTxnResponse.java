@@ -5,5 +5,5 @@ import lombok.Data;
 @Data
 public class CreateTxnResponse {
     private String txnReference;
-    private int txnStatusId;
+    private String txnStatus;
 }

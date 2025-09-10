@@ -8,9 +8,10 @@ import java.math.BigDecimal;
 public class CreateTxnRequest {
 
     private Integer userId;
-    private Integer paymentMethodId;
-    private Integer providerId;
-    private Integer paymentTypeId;
+    private String paymentMethod;
+    private String provider;
+    private String paymentType;
+
     private BigDecimal amount;
     private String currency;
     private String merchantTransactionReference;

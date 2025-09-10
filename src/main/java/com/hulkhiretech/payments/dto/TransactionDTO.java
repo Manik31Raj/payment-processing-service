@@ -16,15 +16,16 @@ public class TransactionDTO {
 
     //incoming from client (should think about these below fields)
     private Integer userId;
-    private Integer paymentMethodId;
-    private Integer providerId;
-    private Integer paymentTypeId;
+
+    private String paymentMethod;
+    private String provider;
+    private String paymentType;
     private BigDecimal amount;
     private String currency;
     private String merchantTransactionReference;
 
 
-    private Integer txnStatusId;
+    private String txnStatus;
     private String txnReference; // unique reference for the transaction
 
 
