@@ -1,0 +1,12 @@
+package com.hulkhiretech.payments.stripeProvider;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Data;
+
+@Data
+public class PaymentResponse {
+    private String id;
+    private String url;
+    private String sessionStatus;
+    private String paymentStatus;
+}
