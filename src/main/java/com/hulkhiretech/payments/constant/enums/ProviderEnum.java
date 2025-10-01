@@ -1,5 +1,8 @@
 package com.hulkhiretech.payments.constant.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum ProviderEnum {
 
     STRIPE(1, "STRIPE");
@@ -11,9 +14,6 @@ public enum ProviderEnum {
         this.id = id;
         this.name = name;
     }
-
-    public int getId() { return id; }
-    public String getName() { return name; }
 
     public static ProviderEnum fromId(int id) {
         for (ProviderEnum e : values()) {

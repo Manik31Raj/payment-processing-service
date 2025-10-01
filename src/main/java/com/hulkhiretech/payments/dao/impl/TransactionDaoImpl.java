@@ -98,4 +98,27 @@ public class TransactionDaoImpl implements TransactionDao {
 
         return jdbcTemplate.update(sql, params);
     }
+
+    @Override
+    public TransactionEntity getTransactionByProviderReference(
+            String providerReference, int providerId) {
+        log.info("Fetching transaction with providerReference: {} and providerId: {}",
+                providerReference, providerId);
+
+        String sql = "SELECT * FROM payments.`Transaction` "
+                + "WHERE providerReference = :providerReference "
+                + "AND providerId = :providerId";
+
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("providerReference", providerReference);
+        params.addValue("providerId", providerId);
+
+        TransactionEntity txnEntity = jdbcTemplate.queryForObject(
+                sql,
+                params,
+                new BeanPropertyRowMapper<>(TransactionEntity.class));
+
+        log.info("Fetched transaction entity: {}", txnEntity);
+        return txnEntity;
+    }
 }

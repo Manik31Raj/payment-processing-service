@@ -3,7 +3,9 @@ package com.hulkhiretech.payments.controller;
 import com.hulkhiretech.payments.constant.Constant;
 import com.hulkhiretech.payments.pojo.request.CreateTxnRequest;
 import com.hulkhiretech.payments.pojo.request.InitiateTxnRequest;
+import com.hulkhiretech.payments.pojo.request.NotificationRequest;
 import com.hulkhiretech.payments.pojo.response.TxnResponse;
+import com.hulkhiretech.payments.service.interfaces.NotificationService;
 import com.hulkhiretech.payments.service.interfaces.PaymentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +18,8 @@ import org.springframework.web.bind.annotation.*;
 public class PaymentController {
 
     private final PaymentService paymentService;
+
+    private final NotificationService notificationService;
 
     @PostMapping
     public TxnResponse createTxn(@RequestBody CreateTxnRequest createTxnRequest) {
@@ -36,4 +40,15 @@ public class PaymentController {
 
         return txnResponse;
     }
+
+    @PostMapping("/notifications")
+    public String processNotification(@RequestBody NotificationRequest notificationRequest) {
+
+        log.info("Processing payment notification || notificationRequest : {}", notificationRequest);
+
+        notificationService.processNotification(notificationRequest);
+
+        return "Notification processed";
+    }
+
 }

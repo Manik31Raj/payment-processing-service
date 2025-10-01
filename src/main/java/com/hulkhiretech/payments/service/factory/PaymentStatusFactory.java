@@ -1,9 +1,7 @@
 package com.hulkhiretech.payments.service.factory;
 
 import com.hulkhiretech.payments.constant.enums.TransactionStatusEnum;
-import com.hulkhiretech.payments.service.impl.processor.CreatedStatusProcessor;
-import com.hulkhiretech.payments.service.impl.processor.InitiatedStatusProcessor;
-import com.hulkhiretech.payments.service.impl.processor.PendingStatusProcessor;
+import com.hulkhiretech.payments.service.impl.processor.*;
 import com.hulkhiretech.payments.service.interfaces.TxnStatusProcessor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,6 +29,10 @@ public class PaymentStatusFactory {
             case PENDING:
                 log.info("Returning PendingStatusProcessor");
                 return context.getBean(PendingStatusProcessor.class);
+            case SUCCESS:
+                return context.getBean(SuccessStatusProcessor.class);
+            case FAILED:
+                return context.getBean(FailedStatusProcessor.class);
             default:
                 return null;
         }

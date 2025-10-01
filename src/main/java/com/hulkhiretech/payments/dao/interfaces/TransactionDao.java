@@ -9,4 +9,6 @@ public interface TransactionDao {
     public TransactionEntity getTransactionByReference(String txnReference);
 
     public  Integer updateTransactionDetailByTxnReference(TransactionEntity txn);
+
+    public TransactionEntity getTransactionByProviderReference(String providerReference, int providerId);
 }

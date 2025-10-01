@@ -1,5 +1,8 @@
 package com.hulkhiretech.payments.constant.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum TransactionStatusEnum {
 
     CREATED(1, "CREATED"),
@@ -15,9 +18,6 @@ public enum TransactionStatusEnum {
         this.id = id;
         this.name = name;
     }
-
-    public int getId() { return id; }
-    public String getName() { return name; }
 
     public static TransactionStatusEnum fromId(int id) {
         for (TransactionStatusEnum e : values()) {
